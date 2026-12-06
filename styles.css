@@ -553,3 +553,161 @@ body {
     0%   { transform: translateX(0%); }
     100% { transform: translateX(-100%); }
   }
+
+
+  /* Daily Learning Feed (Facebook Wall Style) */
+.learning-feed-section {
+  max-width: 720px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.learning-feed-section h2 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.feed-subtitle {
+  text-align: center;
+  color: #9ca3af;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.feed-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  background: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.feed-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feed-post {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.post-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #3b82f6;
+}
+
+.post-meta h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #f9fafb;
+}
+
+.post-meta span {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.post-tag {
+  margin-left: auto;
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.post-body {
+  color: #e5e7eb;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.post-code {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #7ee787;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.post-footer {
+  border-top: 1px solid #1f2937;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.like-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.like-btn:hover,
+.like-btn.liked {
+  color: #3b82f6;
+}
+
+.post-link {
+  color: #60a5fa;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.post-link:hover {
+  text-decoration: underline;
+}
