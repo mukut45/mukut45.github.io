@@ -310,8 +310,20 @@ paragraph.addEventListener(
 
   // 1. YOUR DAILY LEARNING LOGS (Add new posts at the top!)
 const learningUpdates = [
+
 {
-    id: 1,
+  id: 1,
+  date: "Dec 07, 2026 • 4:15 PM",
+  category: "AI/ML",
+  content: "Explored OpenAI's new mcpfs project today and how the Model Context Protocol is making AI agents more capable of interacting with external tools and resources. What's interesting is the filesystem approach: MCP servers can be exposed as a read-only filesystem, allowing agents to discover resources, access skills, and invoke tools through familiar Unix commands. This is an interesting step toward making AI agent integrations more modular, accessible, and controlled.",
+  codeSnippet: "target/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs",
+  image: "",
+  link: "https://github.com/openai/mcpfs",
+  likes: 14
+},
+
+{
+    id: 2,
     date: "Dec 07, 2026 • 1:40 PM",
     category: "AI/ML",
     content: "Explored temporal attention layers in AnimateDiff today. Understanding how 3D UNets maintain frame-to-frame consistency across diffusion steps makes video generation much clearer.",
@@ -321,7 +333,7 @@ const learningUpdates = [
     likes: 14
   },
   {
-    id: 2,
+    id: 3,
     date: "Dec 05, 2026 • 6:15 PM",
     category: "Data Engineering",
     content: "Built incremental models in DBT connected to Snowflake. Cutting down warehouse compute time by only transforming newly ingested rows instead of full table rebuilds.",
@@ -331,7 +343,7 @@ const learningUpdates = [
     likes: 21
   },
   {
-    id: 3,
+    id: 4,
     date: "Dec 03, 2026 • 9:00 PM",
     category: "Python",
     content: "Refactored my stock volatility script using vectorized Pandas rolling windows instead of loops—execution time dropped from 4.2s to 0.08s.",
