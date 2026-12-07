@@ -596,7 +596,10 @@ body {
 }
 
 .learning-feed-sidebar h2 {
+  color: #f9fafb;           /* Forces bright white text so it doesn't blend into the dark box */
+  background: transparent;  /* Removes any inherited heading background */
   font-size: 1.4rem;
+  margin-top: 0;
   margin-bottom: 4px;
   text-align: left;
 }
