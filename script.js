@@ -312,7 +312,7 @@ paragraph.addEventListener(
 const learningUpdates = [
 {
     id: 1,
-    date: "Dec 06, 2026 • 8:30 PM",
+    date: "Dec 07, 2026 • 1:40 PM",
     category: "AI/ML",
     content: "Explored temporal attention layers in AnimateDiff today. Understanding how 3D UNets maintain frame-to-frame consistency across diffusion steps makes video generation much clearer.",
     codeSnippet: "motion_module = MotionTransformer3D(in_channels=320, num_attention_heads=8)",
