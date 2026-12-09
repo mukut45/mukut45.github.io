@@ -308,115 +308,60 @@ paragraph.addEventListener(
   }
 
 
-  // 1. YOUR DAILY LEARNING LOGS (Add new posts at the top!)
-const learningUpdates = [
-
-{
-  id: 1,
-  date: "Dec 09, 2026 • 6:15 PM",
-  category: "AI/ML",
-  content: "Explored OpenAI's new mcpfs project today and how the Model Context Protocol is making AI agents more capable of interacting with external tools and resources. What's interesting is the filesystem approach: MCP servers can be exposed as a read-only filesystem, allowing agents to discover resources, access skills, and invoke tools through familiar Unix commands. This is an interesting step toward making AI agent integrations more modular, accessible, and controlled.",
-  codeSnippet: "target/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs",
-  image: "",
-  link: "https://github.com/openai/mcpfs",
-  likes: 14
-},
-
-{
-    id: 2,
-    date: "Dec 07, 2026 • 1:40 PM",
-    category: "AI/ML",
-    content: "Explored temporal attention layers in AnimateDiff today. Understanding how 3D UNets maintain frame-to-frame consistency across diffusion steps makes video generation much clearer.",
-    codeSnippet: "motion_module = MotionTransformer3D(in_channels=320, num_attention_heads=8)",
-    image: "",
-    link: "https://github.com/mukut45/animatediff-study",
-    likes: 14
-  },
-  {
-    id: 3,
-    date: "Dec 05, 2026 • 6:15 PM",
-    category: "Data Engineering",
-    content: "Built incremental models in DBT connected to Snowflake. Cutting down warehouse compute time by only transforming newly ingested rows instead of full table rebuilds.",
-    codeSnippet: "{{ config(materialized='incremental', unique_key='order_id') }}",
-    image: "",
-    link: "",
-    likes: 21
-  },
-  {
-    id: 4,
-    date: "Dec 03, 2026 • 9:00 PM",
-    category: "Python",
-    content: "Refactored my stock volatility script using vectorized Pandas rolling windows instead of loops—execution time dropped from 4.2s to 0.08s.",
-    codeSnippet: "df['volatility'] = df['returns'].rolling(window=21).std() * np.sqrt(252)",
-    image: "",
-    link: "https://github.com/mukut45/Goldman-Sachs-stock-data-analysis",
-    likes: 19
-  }
-];
-
-// 2. RENDER LOGIC
+// 2. RENDER LOGIC (Vertical Wheel / Ticker)
 const feedWall = document.getElementById("feed-wall");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
+function buildPostCard(post) {
+  const likedPosts = JSON.parse(localStorage.getItem("likedPosts") || "{}");
+  const isLiked = likedPosts[post.id] || false;
+  const displayLikes = isLiked ? post.likes + 1 : post.likes;
+
+  return `
+    <article class="feed-post">
+      <div class="post-header">
+        <img src="photo.jpeg" alt="Mukut May Dutta" class="post-avatar">
+        <div class="post-meta">
+          <h4>Mukut May Dutta</h4>
+          <span>${post.date}</span>
+        </div>
+        <span class="post-tag">${post.category}</span>
+      </div>
+
+      <p class="post-body">${post.content}</p>
+
+      ${post.codeSnippet ? `<pre class="post-code"><code>${post.codeSnippet}</code></pre>` : ""}
+      ${post.image ? `<img src="${post.image}" alt="Learning update" class="post-image">` : ""}
+
+      <div class="post-footer">
+        <button class="like-btn ${isLiked ? "liked" : ""}" onclick="toggleLike(${post.id})">
+          <i class="fas fa-thumbs-up"></i> <span>${displayLikes} Helpful</span>
+        </button>
+        ${post.link ? `<a href="${post.link}" target="_blank" class="post-link">View Code / Repo <i class="fas fa-external-link-alt"></i></a>` : ""}
+      </div>
+    </article>
+  `;
+}
+
 function renderFeed(filter = "all") {
   if (!feedWall) return;
-  feedWall.innerHTML = "";
 
   const filteredPosts = filter === "all"
     ? learningUpdates
     : learningUpdates.filter(post => post.category === filter);
 
-  filteredPosts.forEach(post => {
-    const likedPosts = JSON.parse(localStorage.getItem("likedPosts") || "{}");
-    const isLiked = likedPosts[post.id] || false;
-    const displayLikes = isLiked ? post.likes + 1 : post.likes;
+  const cardsHTML = filteredPosts.map(buildPostCard).join("");
 
-    const postHTML = `
-      <article class="feed-post">
-        <div class="post-header">
-          <img src="photo.jpeg" alt="Mukut May Dutta" class="post-avatar">
-          <div class="post-meta">
-            <h4>Mukut May Dutta</h4>
-            <span>${post.date}</span>
-          </div>
-          <span class="post-tag">${post.category}</span>
-        </div>
+  // Duplicate the list only when there is more than 1 post so the wheel loops seamlessly
+  const isLooping = filteredPosts.length > 1;
+  const trackContent = isLooping ? cardsHTML + cardsHTML : cardsHTML;
 
-        <p class="post-body">${post.content}</p>
+  // Adjust wheel speed dynamically based on number of posts (e.g., 8 seconds per post)
+  const duration = Math.max(filteredPosts.length * 8, 12);
 
-        ${post.codeSnippet ? `<pre class="post-code"><code>${post.codeSnippet}</code></pre>` : ""}
-        ${post.image ? `<img src="${post.image}" alt="Learning update" class="post-image">` : ""}
-
-        <div class="post-footer">
-          <button class="like-btn ${isLiked ? "liked" : ""}" onclick="toggleLike(${post.id})">
-            <i class="fas fa-thumbs-up"></i> <span>${displayLikes} Helpful</span>
-          </button>
-          ${post.link ? `<a href="${post.link}" target="_blank" class="post-link">View Code / Repo <i class="fas fa-external-link-alt"></i></a>` : ""}
-        </div>
-      </article>
-    `;
-    feedWall.insertAdjacentHTML("beforeend", postHTML);
-  });
+  feedWall.innerHTML = `
+    <div class="feed-wheel-track ${isLooping ? "animate-wheel" : ""}" style="animation-duration: ${duration}s;">
+      ${trackContent}
+    </div>
+  `;
 }
-
-// 3. LIKE BUTTON HANDLER (Saves state in visitor's browser)
-window.toggleLike = function(postId) {
-  const likedPosts = JSON.parse(localStorage.getItem("likedPosts") || "{}");
-  likedPosts[postId] = !likedPosts[postId];
-  localStorage.setItem("likedPosts", JSON.stringify(likedPosts));
-
-  const activeFilter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
-  renderFeed(activeFilter);
-};
-
-// 4. FILTER BUTTON HANDLERS
-filterButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderFeed(btn.dataset.filter);
-  });
-});
-
-// Initialize feed on page load
-renderFeed();

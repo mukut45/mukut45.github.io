@@ -601,10 +601,40 @@ body {
   color: #ffffff;
 }
 
+/* Hide Scrollbar & Create Vertical Wheel Window */
 .feed-wall {
+  overflow: hidden;
+  position: relative;
+  height: 620px; /* Fixed window height for the rotating wheel */
+  /* Subtle fade-in / fade-out at top and bottom edges */
+  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* Moving Track Inside the Wheel */
+.feed-wheel-track {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
+  padding-bottom: 14px; /* Matches gap so the loop seam is invisible */
+}
+
+.feed-wheel-track.animate-wheel {
+  animation: verticalWheelScroll linear infinite;
+}
+
+/* Pause the wheel automatically when the user hovers over a post to read or click */
+.feed-wall:hover .feed-wheel-track {
+  animation-play-state: paused;
+}
+
+@keyframes verticalWheelScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
 }
 
 .feed-post {
