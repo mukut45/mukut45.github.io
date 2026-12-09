@@ -602,13 +602,14 @@ body {
 }
 
 /* Hide Scrollbar & Create Vertical Wheel Window */
+/* Vertical Wheel Window (Works directly inside .learning-feed-sidebar) */
 .feed-wall {
   overflow: hidden;
   position: relative;
-  height: 620px; /* Fixed window height for the rotating wheel */
-  /* Subtle fade-in / fade-out at top and bottom edges */
-  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+  flex: 1;
+  min-height: 550px;
+  max-height: 72vh;
+  width: 100%;
 }
 
 /* Moving Track Inside the Wheel */
@@ -616,14 +617,15 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-bottom: 14px; /* Matches gap so the loop seam is invisible */
+  padding-bottom: 14px;
+  will-change: transform;
 }
 
 .feed-wheel-track.animate-wheel {
   animation: verticalWheelScroll linear infinite;
 }
 
-/* Pause the wheel automatically when the user hovers over a post to read or click */
+/* Pause automatically on hover so visitors can read or click */
 .feed-wall:hover .feed-wheel-track {
   animation-play-state: paused;
 }
