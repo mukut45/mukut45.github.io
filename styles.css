@@ -655,10 +655,12 @@ body {
 }
 
 .post-avatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 20%; /* Shifts focus up toward your face instead of cutting it off */
+  flex-shrink: 0;              /* Keeps the avatar a strict circle even on long post headers */
   border: 2px solid #3b82f6;
 }
 
