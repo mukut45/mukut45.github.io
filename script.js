@@ -309,8 +309,19 @@ paragraph.addEventListener(
 
 
 const learningUpdates = [
-  {
+
+    {
     id: 1,
+    date: "Dec 15, 2026 • 1:45 PM",
+    category: "AI/ML",
+    content: "Explored Dexter-1 today, a compact 0.8B Vision-Language-Action (VLA) model designed for computer interaction. Unlike traditional LLMs that primarily generate text, VLA models can interpret visual information and translate instructions into physical actions on a screen, such as clicking, scrolling and dragging. What I find interesting is the separation of responsibilities: a larger language model handles planning, while a smaller specialized model executes the visual actions. This could be an interesting direction for building more efficient AI agents.",
+    codeSnippet: "action = model.predict(screen_frames, mouse_states)\ncursor.move(action.x, action.y)\ncursor.execute(action.gesture)",
+    image: "",
+    link: "https://github.com/Steelman-Labs/dexter",
+    likes: 18
+    },
+  {
+    id: 2,
     date: "Dec 15, 2026 • 11:15 AM",
     category: "AI/ML",
     content: "Explored OpenAI's new mcpfs project today and how the Model Context Protocol is making AI agents more capable of interacting with external tools and resources. What's interesting is the filesystem approach: MCP servers can be exposed as a read-only filesystem, allowing agents to discover resources, access skills, and invoke tools through familiar Unix commands. This is an interesting step toward making AI agent integrations more modular, accessible, and controlled.",
@@ -320,7 +331,7 @@ const learningUpdates = [
     likes: 14
   },
   {
-    id: 2,
+    id: 3,
     date: "Dec 07, 2026 • 1:40 PM",
     category: "AI/ML",
     content: "Explored temporal attention layers in AnimateDiff today. Understanding how 3D UNets maintain frame-to-frame consistency across diffusion steps makes video generation much clearer.",
@@ -330,7 +341,7 @@ const learningUpdates = [
     likes: 14
   },
   {
-    id: 3,
+    id: 4,
     date: "Dec 05, 2026 • 6:15 PM",
     category: "Data Engineering",
     content: "Built incremental models in DBT connected to Snowflake. Cutting down warehouse compute time by only transforming newly ingested rows instead of full table rebuilds.",
@@ -340,7 +351,7 @@ const learningUpdates = [
     likes: 21
   },
   {
-    id: 4,
+    id: 5,
     date: "Dec 03, 2026 • 9:00 PM",
     category: "Python",
     content: "Refactored my stock volatility script using vectorized Pandas rolling windows instead of loops—execution time dropped from 4.2s to 0.08s.",
