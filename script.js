@@ -312,7 +312,7 @@ const learningUpdates = [
 
     {
     id: 1,
-    date: "Dec 18, 2026 • 2:00 PM",
+    date: "Dec 20, 2026 • 2:00 PM",
     category: "AI/ML",
     content: "Explored Dexter-1 today, a compact 0.8B Vision-Language-Action (VLA) model designed for computer interaction. Unlike traditional LLMs that primarily generate text, VLA models can interpret visual information and translate instructions into physical actions on a screen, such as clicking, scrolling and dragging. What I find interesting is the separation of responsibilities: a larger language model handles planning, while a smaller specialized model executes the visual actions. This could be an interesting direction for building more efficient AI agents.",
     codeSnippet: "action = model.predict(screen_frames, mouse_states)\ncursor.move(action.x, action.y)\ncursor.execute(action.gesture)",
